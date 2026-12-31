@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@property --wave-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes wave-spin {
+  to {
+    --wave-angle: 360deg;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.03);
+  }
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: #060d1f;
+  color: #f8fafc;
+  scroll-behavior: smooth;
+}
+
+/* Subtle architectural grid backdrop for dark navy theme */
+.bg-premium-grid {
+  background-color: #060d1f;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% 0%, rgba(37, 99, 235, 0.2), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 88% 12%, rgba(6, 182, 212, 0.14), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 55% 100%, rgba(245, 158, 11, 0.08), transparent 65%),
+    linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+@keyframes beam-rotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Signature Mechanical Neon Light-Wave Outline Box (GPU compositor transform-only) */
+.neon-wave-box,
+.neon-wave-box-gold,
+.neon-wave-box-emerald {
+  position: relative;
+  border-radius: 18px;
+  padding: 1.5px;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.55);
+}
+
+.neon-wave-box::before,
+.neon-wave-box-gold::before,
+.neon-wave-box-emerald::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 180%;
+  aspect-ratio: 1 / 1;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform;
+  animation: beam-rotate 9s linear infinite;
+}
+
+.neon-wave-box {
+  background: rgba(56, 189, 248, 0.22);
+  box-shadow:
+    0 12px 32px rgba(2, 6, 23, 0.55),
+    0 0 22px rgba(56, 189, 248, 0.12);
+}
+
+.neon-wave-box::before {
+  background: conic-gradient(
+    rgba(37, 99, 235, 0.15) 0deg,
+    rgba(56, 189, 248, 0.98) 55deg,
+    rgba(252, 211, 77, 0.9) 95deg,
+    rgba(37, 99, 235, 0.85) 140deg,
+    transparent 215deg,
+    rgba(6, 182, 212, 0.78) 295deg,
+    rgba(37, 99, 235, 0.15) 360deg
+  );
+}
+
+.neon-wave-box-gold {
+  background: rgba(245, 158, 11, 0.22);
+  box-shadow:
+    0 12px 32px rgba(2, 6, 23, 0.55),
+    0 0 22px rgba(245, 158, 11, 0.11);
+}
+
+.neon-wave-box-gold::before {
+  animation-direction: reverse;
+  animation-duration: 10.5s;
+  background: conic-gradient(
+    rgba(245, 158, 11, 0.15) 0deg,
+    rgba(252, 211, 77, 0.98) 65deg,
+    rgba(56, 189, 248, 0.88) 140deg,
+    transparent 225deg,
+    rgba(245, 158, 11, 0.85) 305deg,
+    rgba(245, 158, 11, 0.15) 360deg
+  );
+}
+
+.neon-wave-box-emerald {
+  background: rgba(16, 185, 129, 0.22);
+  box-shadow:
+    0 12px 30px rgba(2, 6, 23, 0.52),
+    0 0 20px rgba(16, 185, 129, 0.12);
+}
+
+.neon-wave-box-emerald::before {
+  animation-duration: 9.5s;
+  background: conic-gradient(
+    rgba(16, 185, 129, 0.18) 0deg,
+    rgba(52, 211, 153, 0.95) 70deg,
+    rgba(56, 189, 248, 0.85) 145deg,
+    transparent 230deg,
+    rgba(16, 185, 129, 0.78) 310deg,
+    rgba(16, 185, 129, 0.18) 360deg
+  );
+}
+
+.neon-wave-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: 16.5px;
+  background: linear-gradient(180deg, #0d1832 0%, #091227 100%);
+  height: 100%;
+  width: 100%;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 6s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 5.5s ease-in-out infinite;
+}
+
+.reading-prose {
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  line-height: 1.82;
+  color: #e6eefc;
+  letter-spacing: 0.005em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-wave-box::before,
+  .neon-wave-box-gold::before,
+  .neon-wave-box-emerald::before,
+  .animate-fade-up,
+  .animate-float-gentle,
+  .animate-pulse-ring {
+    animation: none !important;
+  }
+}
+
+/* Clean custom scrollbars inside split reading panes */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.3);
+  border-radius: 999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.3);
+  border-radius: 999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.55);
+}

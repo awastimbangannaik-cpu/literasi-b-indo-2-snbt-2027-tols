@@ -1,0 +1,6 @@
+{
+  "name": "Literasi dalam Bahasa Indonesia Gacor Mister Jonas 2",
+  "description": "Platform latihan dan try out interaktif SNBT 2027 untuk Literasi dalam Bahasa Indonesia lengkap dengan stimulus terkelompok, pembahasan formal dan cara cepat, narator suara dwibahasa, dan estimasi skor IRT 200-800.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
